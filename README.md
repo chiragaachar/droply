@@ -1,4 +1,5 @@
 # Droply
+https://droply1.vercel.app/
 
 Droply shares files and text without an account. Send a drop and share its four-digit pickup code or QR link. Drops expire after 5 minutes by default. The sender can extend the lifetime to 30 minutes total or delete the drop early. Each drop supports up to 20 files totaling 50,000,000 bytes and up to 1,000,000 whitespace-separated words of text.
 
