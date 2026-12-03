@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f8f2"><meta name="description" content="Move files and text between devices with a four-digit code or a QR scan. Drops expire after 5 minutes by default and can be extended to 30 minutes."><title>Droply · Transfer desk</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/qr.js"></script><script defer src="/desk.js"></script></head>
+<body>
+<header><div class="nav shell"><a class="brand" href="/" aria-label="Droply home"><img src="/mark.svg" alt="">Droply<span>.</span></a><div class="navlinks"><a class="current" href="#desk"><i data-icon="grid"></i>Transfer desk</a><button class="plain" id="help"><i data-icon="help"></i>How it works</button></div></div></header>
+<main class="shell" id="desk">
+<section class="hero"><div class="intro"><h1>Device to device<span>.</span></h1><p>Drop files or text on one device. Pick them up on another<br class="desktop"> with a 4-digit code or QR scan.</p></div><img class="hero-art" src="/parcel.svg" alt=""></section>
+<div class="cards">
+<section class="card send" aria-labelledby="send-title"><div class="cardhead"><div class="tile"><i data-icon="upload"></i></div><div><h2 id="send-title">Send a drop</h2><p>Add text, files, or both.</p></div></div>
+<div class="cardbody" id="send-form">
+<div class="input-heading"><label for="note">Text to share</label><small class="count" id="count">0 / 1,000,000 words</small></div>
+<textarea id="note" aria-describedby="count" placeholder="Paste a link, a note, or some text…"></textarea>
+<div class="file-field"><div class="input-heading"><label for="picker">Files to share</label></div><input type="file" multiple id="picker" hidden><button id="dropzone" class="zone"><span class="zoneicon"><i data-icon="cloud"></i></span><strong>Drop files here or <u>browse</u></strong><small>Any file type · 50 MB total</small></button><ul id="file-list" class="items"></ul></div>
+<div id="draft" class="meta" hidden></div>
+<div class="lifetime-control"><label for="duration">Expires after</label><select id="duration">
+<option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="25">25 minutes</option><option value="30">30 minutes</option>
+</select></div>
+<button id="create" class="primary"><i data-icon="plus"></i><span>Create drop</span></button><p id="send-status" class="status" role="status"></p></div><div class="cardbody inline-result" id="send-result" hidden></div></section>
+<section class="card receive" aria-labelledby="receive-title"><div class="cardhead"><div class="tile"><i data-icon="download"></i></div><div><h2 id="receive-title">Receive a drop</h2><p>Pick up content from another device.</p></div></div>
+<form class="cardbody" id="receive"><label class="code-label" for="code">Enter drop code</label><div class="code-wrap"><div id="digits" aria-hidden="true"><b>–</b><b>–</b><b>–</b><b>–</b></div><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" required aria-describedby="code-hint"></div>
+<button class="receivebtn" id="open"><i data-icon="inbox"></i><span>Open drop</span></button><p id="receive-status" class="status" role="status"></p><div class="qrhint" id="code-hint"><i data-icon="qr"></i><span>Got a QR code? Scan it with your camera.</span></div></form><div class="cardbody inline-result" id="receive-result" hidden></div></section>
+</div>
+<div class="facts"><span><i data-icon="clock"></i>5–30 minute expiry</span><span><i data-icon="user"></i>No account needed</span><span><i data-icon="devices"></i>Works across devices</span></div>
+</main><footer><div class="shell"><span>Droply<span class="branddot">.</span></span><span class="credit">Created by @chirag_aachar</span><button id="privacy" class="plain">Privacy &amp; expiry</button></div></footer>
+<dialog id="modal"><div class="dialogtop"><img src="/mark.svg" width="36" alt=""><button class="close" id="dismiss" aria-label="Close dialog">×</button></div><h2 id="dialog-title"></h2><div id="content"></div><p class="status" id="dialog-status" role="status"></p></dialog>
+</body></html>
